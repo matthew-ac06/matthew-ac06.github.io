@@ -1,9 +1,8 @@
-/* audio visualizer */
 document.addEventListener("DOMContentLoaded", function () {
-    const players = document.querySelectorAll("audio");
+    const players = document.querySelectorAll("audio, video");
     const canvas = document.getElementById("audio-visualizer");
 
-    if (!canvas) return;
+    if (!canvas || !players.length) return;
 
     const canvasCtx = canvas.getContext("2d");
 
@@ -18,7 +17,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function setupVisualizer(player) {
         if (!audioContext) {
-            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            const AudioContext =
+                window.AudioContext || window.webkitAudioContext;
 
             audioContext = new AudioContext();
             analyser = audioContext.createAnalyser();
@@ -41,24 +41,33 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function resizeCanvas() {
-        canvas.width = canvas.offsetWidth;
-        canvas.height = canvas.offsetHeight;
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+
+        canvasCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     function draw() {
         requestAnimationFrame(draw);
 
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+
         const currentPlayer = [...players].find(function (player) {
-            return !player.paused;
+            return !player.paused && !player.ended;
         });
 
-        canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
+        canvasCtx.clearRect(0, 0, width, height);
 
         if (!analyser || !currentPlayer) {
             for (let i = 0; i < barCount; i++) {
                 barValues[i] *= 0.85;
             }
 
+            drawBars(width, height);
             return;
         }
 
@@ -68,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
             canvas.parentElement
         ).getPropertyValue("--visualizer-color").trim();
 
-        canvasCtx.fillStyle = visualizerColor;
+        canvasCtx.fillStyle = visualizerColor || "#ffffff";
 
         const minFrequency = 40;
         const maxFrequency = Math.min(
@@ -79,17 +88,11 @@ document.addEventListener("DOMContentLoaded", function () {
         for (let i = 0; i < barCount; i++) {
             const startFrequency =
                 minFrequency *
-                Math.pow(
-                    maxFrequency / minFrequency,
-                    i / barCount
-                );
+                Math.pow(maxFrequency / minFrequency, i / barCount);
 
             const endFrequency =
                 minFrequency *
-                Math.pow(
-                    maxFrequency / minFrequency,
-                    (i + 1) / barCount
-                );
+                Math.pow(maxFrequency / minFrequency, (i + 1) / barCount);
 
             const startBin = Math.floor(
                 startFrequency /
@@ -107,11 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
             let sum = 0;
             let count = 0;
 
-            for (
-                let bin = startBin;
-                bin <= endBin;
-                bin++
-            ) {
+            for (let bin = startBin; bin <= endBin; bin++) {
                 sum += dataArray[bin];
                 count++;
             }
@@ -127,22 +126,26 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
+        drawBars(width, height);
+    }
+
+    function drawBars(width, height) {
+        const visualizerColor = getComputedStyle(
+            canvas.parentElement
+        ).getPropertyValue("--visualizer-color").trim();
+
+        canvasCtx.fillStyle = visualizerColor || "#ffffff";
+
         const gap = 3;
-        const barWidth =
-            canvas.width / barCount - gap;
+        const barSlot = width / barCount;
+        const barWidth = barSlot - gap;
 
         for (let i = 0; i < barCount; i++) {
             const barHeight =
-                (barValues[i] / 255) *
-                canvas.height *
-                0.9;
+                (barValues[i] / 255) * height * 0.9;
 
-            const x =
-                i * (canvas.width / barCount) +
-                gap / 2;
-
-            const y =
-                canvas.height - barHeight;
+            const x = i * barSlot + gap / 2;
+            const y = height - barHeight;
 
             canvasCtx.fillRect(
                 x,
@@ -173,56 +176,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     window.addEventListener("resize", resizeCanvas);
 
+    if ("ResizeObserver" in window) {
+        new ResizeObserver(resizeCanvas).observe(canvas);
+    }
+
     draw();
 });
-
-/* lightbox & zoom */
-    const images = document.querySelectorAll(".portfolio-item img");
-    const lightbox = document.getElementById("image-lightbox");
-    const lightboxImage = document.getElementById("lightbox-image");
-
-    images.forEach(function (image) {
-        image.addEventListener("click", function () {
-            lightboxImage.src = image.src;
-            lightboxImage.alt = image.alt;
-            lightboxImage.classList.remove("zoomed");
-            lightboxImage.style.transformOrigin = "center center";
-            lightbox.style.display = "flex";
-        });
-    });
-
-    lightboxImage.addEventListener("click", function (event) {
-        event.stopPropagation();
-
-        if (!lightboxImage.classList.contains("zoomed")) {
-            const rect = lightboxImage.getBoundingClientRect();
-
-            const x = ((event.clientX - rect.left) / rect.width) * 100;
-            const y = ((event.clientY - rect.top) / rect.height) * 100;
-
-            lightboxImage.style.transformOrigin = x + "% " + y + "%";
-            lightboxImage.classList.add("zoomed");
-        } else {
-            lightboxImage.classList.remove("zoomed");
-
-            setTimeout(function () {
-                if (!lightboxImage.classList.contains("zoomed")) {
-                    lightboxImage.style.transformOrigin = "center center";
-                }
-            }, 200);
-        }
-    });
-
-    lightbox.addEventListener("click", function () {
-        lightbox.style.display = "none";
-        lightboxImage.classList.remove("zoomed");
-        lightboxImage.style.transformOrigin = "center center";
-    });
-
-    document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-            lightbox.style.display = "none";
-            lightboxImage.classList.remove("zoomed");
-            lightboxImage.style.transformOrigin = "center center";
-        }
-    });

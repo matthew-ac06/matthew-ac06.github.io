@@ -3,12 +3,11 @@
     "",
     "\\assets",
     "\\assets\\css",
-    "\\assets\\icons",
-    "\\assets\\img",
     "\\assets\\js",
-    "\\assets\\music",
+    "\\assets\\video",
     "\\_includes",
     "\\_layouts"
   ],
+  "SelectedNode": "\\assets\\js\\scripts.js",
   "PreviewInSolutionExplorer": false
 }
