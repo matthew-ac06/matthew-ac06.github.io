@@ -11,26 +11,48 @@ layout: default
 </div>
 -->
 
+
+
+
+
 <div class="portfolio-carousel">
+    <div class="carousel-viewport">
+        <div class="carousel-track">
 
-    <div class="carousel-track">
+            <div class="carousel-slide">
+                <video controls playsinline data-start-time="20" src="{{ '/assets/video/A-Slimes-World.mp4' }}"></video>
 
-        <div class="carousel-slide">
-            <video controls src="{{ '/assets/video/FROSTLINE.mp4' | relative_url }}"></video>
-            <h2>Project One</h2>
-            <p>Content goes here.</p>
+                <div class="carousel-content">
+                    <h2>A Slime's World</h2>
+                </div>
+            </div>
+
+            <div class="carousel-slide">
+                <video controls playsinline data-start-time="60" src="{{ '/assets/video/FROSTLINE.mp4' }}"></video>
+
+                <div class="carousel-content">
+                    <h2>FROSTLINE</h2>
+                </div>
+            </div>
+
+            <div class="carousel-slide">
+                <video controls playsinline data-start-time="129" src="{{ '/assets/video/DEADSHOT-Desert-Battle.mp4' }}"></video>
+
+                <div class="carousel-content">
+                    <h2>DEADSHOT: Desert Battle Theme</h2>
+                </div>
+            </div>
+
+            <div class="carousel-slide">
+                <video controls playsinline data-start-time="60" src="{{ '/assets/video/FROSTLINE.mp4' }}"></video>
+
+                <iframe src="https://www.youtube.com/embed/y-JiMX5ASLM?si=bhDS249ckC2PTSyO&amp;start=122" title="Accident Castle" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+                <div class="carousel-content">
+                    <h2>Fall Jamfest 2026: Accident Castle</h2>
+                </div>
+            </div>
         </div>
-
-        <div class="carousel-slide">
-            <h2>Project Two</h2>
-            <p>Content goes here.</p>
-        </div>
-
-        <div class="carousel-slide">
-            <h2>Project Three</h2>
-            <p>Content goes here.</p>
-        </div>
-
     </div>
 
     <button class="carousel-prev" aria-label="Previous slide">&#10094;</button>
@@ -39,4 +61,3 @@ layout: default
     <div class="carousel-dots"></div>
 
 </div>
-
