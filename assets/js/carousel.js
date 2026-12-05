@@ -5,10 +5,38 @@ document.querySelectorAll(".portfolio-carousel").forEach((carousel) => {
     const prev = carousel.querySelector(".carousel-prev");
     const next = carousel.querySelector(".carousel-next");
     const dotsContainer = carousel.querySelector(".carousel-dots");
+    const moreLink = carousel.parentElement.querySelector("#carousel-more-link");
+
+
+    const categoryData = document.getElementById("carousel-category-data");
+
+    const categories = {
+        music: {text: "more music", url: categoryData.dataset.musicUrl, icon: categoryData.dataset.musicIcon},
+        games: {text: "more games", url: categoryData.dataset.gamesUrl, icon: categoryData.dataset.gamesIcon},
+        art: {text: "more art", url: categoryData.dataset.artUrl, icon: categoryData.dataset.artIcon}
+    };
+
 
     let currentIndex = 0;
+    let autoplayEnabled = true;
 
-    // Generate navigation dots
+    const autoplay = setInterval(() => {
+
+        if (!autoplayEnabled) return;
+
+        goToSlide(currentIndex + 1);
+
+    }, 4000);
+
+    function stopAutoplay() {
+        autoplayEnabled = false;
+        clearInterval(autoplay);
+    }
+
+    carousel.addEventListener("click", stopAutoplay);
+    carousel.addEventListener("touchstart", stopAutoplay, { passive: true });
+    carousel.addEventListener("keydown", stopAutoplay);
+
     slides.forEach((slide, index) => {
 
         const dot = document.createElement("button");
@@ -29,7 +57,6 @@ document.querySelectorAll(".portfolio-carousel").forEach((carousel) => {
 
     function goToSlide(index) {
 
-        // Stop videos and reset them to their designated start times
         slides.forEach((slide) => {
 
             const video = slide.querySelector("video");
@@ -43,7 +70,6 @@ document.querySelectorAll(".portfolio-carousel").forEach((carousel) => {
                 video.currentTime = startTime;
             }
 
-            // Stop YouTube embeds
             if (iframe) {
                 iframe.src = iframe.src;
             }
@@ -54,7 +80,17 @@ document.querySelectorAll(".portfolio-carousel").forEach((carousel) => {
 
         track.style.transform = `translateX(-${currentIndex * 100}%)`;
 
-        // Update active dots
+        const category = slides[currentIndex].dataset.category;
+        const categoryInfo = categories[category];
+
+        if (categoryInfo) {
+            moreLink.href = categoryInfo.url;
+
+            document.getElementById("carousel-more-text").textContent = categoryInfo.text;
+
+            document.getElementById("carousel-more-icon").setAttribute("src", categoryInfo.icon);
+        }
+
         dots.forEach((dot, i) => {
 
             dot.classList.toggle("active", i === currentIndex);
@@ -74,6 +110,16 @@ document.querySelectorAll(".portfolio-carousel").forEach((carousel) => {
 
     next.addEventListener("click", () => {
         goToSlide(currentIndex + 1);
+    });
+
+    slides.forEach((slide) => {
+
+        const video = slide.querySelector("video");
+
+        if (video) {
+            video.addEventListener("play", stopAutoplay);
+        }
+
     });
 
     goToSlide(0);

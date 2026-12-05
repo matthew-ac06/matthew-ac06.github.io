@@ -16,42 +16,45 @@ layout: default
 
 
 <div class="portfolio-carousel">
+
     <div class="carousel-viewport">
         <div class="carousel-track">
 
-            <div class="carousel-slide">
-                <video controls playsinline data-start-time="20" src="{{ '/assets/video/A-Slimes-World.mp4' }}"></video>
-
+            <div class="carousel-slide" data-category="music">
+                <video controls playsinline data-start-time="20" src="{{ '/assets/video/A-Slimes-World.mp4' | relative_url }}"></video>
                 <div class="carousel-content">
                     <h2>A Slime's World</h2>
                 </div>
             </div>
 
-            <div class="carousel-slide">
-                <video controls playsinline data-start-time="60" src="{{ '/assets/video/FROSTLINE.mp4' }}"></video>
-
+            <div class="carousel-slide" data-category="music">
+                <video controls playsinline data-start-time="60" src="{{ '/assets/video/FROSTLINE.mp4' | relative_url }}"></video>
                 <div class="carousel-content">
                     <h2>FROSTLINE</h2>
                 </div>
             </div>
 
-            <div class="carousel-slide">
-                <video controls playsinline data-start-time="129" src="{{ '/assets/video/DEADSHOT-Desert-Battle.mp4' }}"></video>
-
+            <div class="carousel-slide" data-category="music">
+                <video controls playsinline data-start-time="129" src="{{ '/assets/video/DEADSHOT-Desert-Battle.mp4' | relative_url }}"></video>
                 <div class="carousel-content">
                     <h2>DEADSHOT: Desert Battle Theme</h2>
                 </div>
             </div>
 
-            <div class="carousel-slide">
-                <video controls playsinline data-start-time="60" src="{{ '/assets/video/FROSTLINE.mp4' }}"></video>
-
-                <iframe src="https://www.youtube.com/embed/y-JiMX5ASLM?si=bhDS249ckC2PTSyO&amp;start=122" title="Accident Castle" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
+            <div class="carousel-slide" data-category="games">
+                <iframe src="https://www.youtube.com/embed/y-JiMX5ASLM?si=bhDS249ckC2PTSyO&amp;start=122" title="Accident Castle" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen> </iframe>
                 <div class="carousel-content">
                     <h2>Fall Jamfest 2026: Accident Castle</h2>
                 </div>
             </div>
+
+            <div class="carousel-slide" data-category="art" align="center">
+                <img src="{{ '/assets/img/undertale11.png' | relative_url }}" style="height: 100%;" alt="Undertale fanart of Frisk standing in the bed of golden flowers, holding their soul, with the words '11 YEARS' behind them.">
+                <div class="carousel-content">
+                    <h2>11 Years of Undertale!</h2>
+                </div>
+            </div>
+
         </div>
     </div>
 
@@ -61,3 +64,31 @@ layout: default
     <div class="carousel-dots"></div>
 
 </div>
+
+    <div class="carousel-more">
+        <a id="carousel-more-link" href="{{ 'music' | relative_url }}">
+            <div class="carousel-more-button">
+                <h2 id="carousel-more-text">More Music</h2>
+                <img id="carousel-more-icon" class="pixelart" src="{{ '/assets/icons/music.png' | relative_url }}" width="128" height="128">
+            </div>
+        </a>
+    </div>
+
+    <div id="carousel-category-data"
+         data-music-url="{{ 'music' | relative_url }}"
+         data-music-icon="{{ '/assets/icons/music.png' | relative_url }}"
+         data-games-url="{{ 'games' | relative_url }}"
+         data-games-icon="{{ '/assets/icons/game.png' | relative_url }}"
+         data-art-url="{{ 'art' | relative_url }}"
+         data-art-icon="{{ '/assets/icons/art.png' | relative_url }}">
+    </div>
+
+<footer class="main-footer">
+    <a href="https://github.com/matthew-ac06" target="_blank">github</a>
+    <span>·</span>
+    <a href="https://www.linkedin.com/in/matthew-caldwell-4a1592330/" target="_blank">linkedin</a>
+    <span>·</span>
+    <a href="{{ '/assets/matthew-caldwell-resume.pdf' | relative_url }}" target="_blank">resume</a>
+    <span>·</span>
+    <a href="{{ 'contact' | relative_url }}">contact</a>
+</footer>
